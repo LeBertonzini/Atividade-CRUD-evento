@@ -1,0 +1,155 @@
+type: collection.insomnia.rest/5.0
+name: Notificações API
+meta:
+  id: wrk_fd874d83dcd942f9a89e195f6a26a8d1
+  created: 1772716136298
+  modified: 1772716136298
+  description: ""
+collection:
+  - name: Eventos
+    meta:
+      id: fld_cf2e69700006491ba80f73f3c40ee0a9
+      created: 1772717264087
+      modified: 1772717308044
+      sortKey: -1772717264888
+      description: ""
+    children:
+      - url: http://localhost:3000
+        name: Listar Eventos
+        meta:
+          id: req_facadbd890934068b4d16a9358c6dfdf
+          created: 1772717488485
+          modified: 1772717491690
+          isPrivate: false
+          description: ""
+          sortKey: -1772717472315
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/eventos/1
+        name: Buscar por ID
+        meta:
+          id: req_bc530c246e4940f68bdab6a62791e5a5
+          created: 1772717500125
+          modified: 1772717502479
+          isPrivate: false
+          description: ""
+          sortKey: -1772717472415
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/eventos
+        name: Criar Evento
+        meta:
+          id: req_b2b722ae15cd41328462443aa2cb5d93
+          created: 1772717514776
+          modified: 1772717517266
+          isPrivate: false
+          description: ""
+          sortKey: -1772717472515
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "nome": "Palestra sobre APIs REST",
+              "descricao": "Como construir APIs profissionais",
+              "data": "2025-10-10",
+              "local": "SENAI - Sala 5",
+              "capacidade": 50
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/eventos/3
+        name: Atualizar Evento
+        meta:
+          id: req_45fb4a55b20e4de4bf15ea06bb1d2946
+          created: 1772717524526
+          modified: 1772717527464
+          isPrivate: false
+          description: ""
+          sortKey: -1772717472615
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            "nome": "Palestra sobre APIs REST (Atualizada)",
+            "capacidade": 80
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/eventos/3
+        name: Deletar Evento
+        meta:
+          id: req_5e5fe6a365064ce39b4b06f84419f317
+          created: 1772717533593
+          modified: 1772717535580
+          isPrivate: false
+          description: ""
+          sortKey: -1772717472715
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_1965d3af80b219f7ebdd3e1eaefd68fc8aaf55f5
+    created: 1772716136306
+    modified: 1772716136306
+environments:
+  name: Base Environment
+  meta:
+    id: env_1965d3af80b219f7ebdd3e1eaefd68fc8aaf55f5
+    created: 1772716136302
+    modified: 1772716136302
+    isPrivate: false

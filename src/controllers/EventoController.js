@@ -1,0 +1,67 @@
+const EventoModel = require('../models/EventoModel');
+
+function index(req, res) {
+    const eventos = EventoModel.listarTodos();
+    res.json(eventos);
+}
+
+function show(req, res) {
+    const id = parseInt(req.params.id);
+    const evento = EventoModel.buscarPorId(id);
+
+    if (!evento) {
+        return res.status(404).json({ error: 'Evento não encontrado' });
+    }
+
+    res.json(evento);
+}
+
+function store(req, res) {
+    const { nome, descricao, data, local, capacidade } = req.body;
+
+    if (!nome || !data) {
+        return res.status(400).json({ error: 'Nome e data são obrigatórios' });
+    }
+
+    const novoEvento = EventoModel.criar({
+        nome,
+        descricao,
+        data,
+        local,
+        capacidade,
+    });
+    res.status(201).json(novoEvento);
+}
+
+function update(req, res) {
+    const id = parseInt(req.params.id);
+    
+    // Pegamos tudo o que vem no corpo da requisição
+    const dadosParaAtualizar = req.body; 
+
+    // Chamamos o Model passando o ID e os novos dados
+    const eventoAtualizado = EventoModel.atualizar(id, dadosParaAtualizar);
+
+    if (!eventoAtualizado) {
+        return res.status(404).json({ error: 'Evento não encontrado' });
+    }
+
+    res.json(eventoAtualizado);
+}
+function destroy(req, res) {
+    const id = parseInt(req.params.id);
+    const deletado = EventoModel.deletar(id);
+
+    if (!deletado) {
+        return res.status(404).json({ error: 'Evento não encontrado' });
+    }
+    res.status(204).send();
+}
+
+module.exports = {
+index,
+show,
+store,
+update,
+destroy,
+};
