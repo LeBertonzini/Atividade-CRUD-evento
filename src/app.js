@@ -1,33 +1,34 @@
 const express = require("express");
 const app = express();
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./swagger"); // Certifique-se que o arquivo swagger.js existe na raiz
 
-// 1. PRIMEIRO: Configure o middleware de JSON
+// Importante: Isso deve vir antes de qualquer rota!
 app.use(express.json()); 
 
-// 2. DEPOIS: Importe e use as rotas
-const inscricaoRoutes = require("./routes/inscricaoRoutes");
-const eventoRoutes = require("./routes/eventoRoutes");
+//Importar rotas
+const inscricaoRoutes = require("./routes/InscricaoRoutes");
+const eventoRoutes = require("./routes/EventoRoutes");
 const participanteRoutes = require("./routes/participanteRoutes");
 
+//Usar toas com prefixo
 app.use("/eventos", eventoRoutes);
-app.use("/inscricao", inscricaoRoutes);
 app.use("/participantes", participanteRoutes);
+app.use("/inscricoes", inscricaoRoutes);
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-// Rota raiz
+// Rota raiz para teste rápido
 app.get("/", (req, res) => {
     res.json({
-        mensagem: "API de Notificações",
+        mensagem: "API de Gestão de Eventos SENAI",
+        documentacao: "http://localhost:3000/api-docs",
         rotas: {
             eventos: '/eventos',
             participantes: '/participantes',
-            inscricoes: '/inscricao'
+            inscricoes: '/inscricoes',
+            documentacao: '/api-docs'
         }
     });
 });
 
-// 3. LISTEN (Opcional: Geralmente o listen fica em um arquivo server.js, mas se estiver aqui, deixe no final)
-const PORT = 3000;
-app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
-});
-
+module.exports = app;

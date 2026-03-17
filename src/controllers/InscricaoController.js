@@ -1,4 +1,6 @@
 const InscricaoModel = require("../models/InscricaoModel");
+// const EventoModel = require("../models/EventoModel");
+// const ParticipanteModel = require("../models/ParticipanteModel");
 
 // POST /inscricoes
 function store(req, res) {
@@ -48,4 +50,15 @@ function cancelar(req, res) {
   res.json(inscricao);
 }
 
-module.exports = { store, index, listarPorEvento, cancelar };
+function obterDetalhes(req, res) {
+  const id = parseInt(req.params.id);
+
+  const inscricao = InscricaoModel.buscarPorId(id);
+
+  if (!inscricao) {
+    return res.status(404).json({ erro: "Inscrição não encontrada" });
+  }
+
+  res.json(inscricao);
+}
+module.exports = { store, index, listarPorEvento, cancelar, obterDetalhes };
